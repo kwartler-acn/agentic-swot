@@ -625,8 +625,8 @@
       <div class="body">
         <label class="fld">Connected data sources <span class="fixed-tag">fixed</span></label>
         <div class="data-sources">
-          <a href="https://www.navyfederal.org/about.html" target="_blank" rel="noopener">navyfederal.org — About Navy Federal Credit Union ↗</a>
-          <a href="https://en.wikipedia.org/wiki/Navy_Federal_Credit_Union" target="_blank" rel="noopener">Wikipedia — Navy Federal Credit Union ↗</a>
+          <a href="https://www.accenture.com/us-en/about/company-index" target="_blank" rel="noopener">accenture.com — About Our Company ↗</a>
+          <a href="https://en.wikipedia.org/wiki/Accenture" target="_blank" rel="noopener">Wikipedia — Accenture ↗</a>
         </div>
         <div class="url-help">
           The application has an embedded snapshot of these data sources.
@@ -678,7 +678,7 @@
         <label class="fld">Voice preset</label>
         <select id="voicePreset">
           <option value="">write your own below, or pick a preset</option>
-          <option value="nfcu">Navy Federal (members, active voice)</option>
+          <option value="acn">Accenture (clients, 360° value)</option>
           <option value="pirate">Pirate</option>
           <option value="consultant">Overly consultant speak</option>
           <option value="genz">Gen-Z</option>
@@ -841,7 +841,7 @@
         Paste your OpenRouter key, connect and write your agent prompts, then
         click <b>save agentic setup</b> (bottom-left) to lock it in.<br>
         That unlocks this chat — type a task below and hit <b>▶ run</b>.<br>
-        The data connector is wired to two <b>Navy Federal Credit Union</b> sources.<br><br>
+        The data connector is wired to two <b>Accenture</b> sources.<br><br>
         Watch the orchestrator plan, then each agent's block streams in its own color.<br>
         <span style="color:var(--data)">lime</span> = your data → Strengths &amp; Weaknesses &nbsp;·&nbsp;
         <span style="color:var(--resp)">cyan</span> = live web → Opportunities &amp; Threats &nbsp;·&nbsp;
@@ -853,7 +853,7 @@
     </div>
     <div class="memchip" id="memChip" hidden><span>🧠</span> remembering only the last result</div>
     <div class="composer">
-      <input type="text" id="taskInput" placeholder="Build a SWOT for Navy Federal Credit Union" />
+      <input type="text" id="taskInput" placeholder="Build a SWOT for Accenture" />
       <button id="sendBtn">▶ run</button>
     </div>
   </section>
@@ -927,12 +927,13 @@ Rules:
 - Change styling and layout only. Do not alter the wording, facts, section
   structure, links, or the Sources list.
 - PRESERVE every <img> tag exactly, including any src that is a placeholder token
-  such as __NFCU_LOGO_DATA_URI__ or __SWOT_IMAGE_DATA_URI__. Do not remove,
+  such as __ACN_LOGO_DATA_URI__ or __SWOT_IMAGE_DATA_URI__. Do not remove,
   rename, or relocate them out of the document.
 - Keep the white pill wrapper around the logo so it reads on any background.
 
-Brand palette to blend with (or fall back to when no theme is given): primary navy
-#0F3D70, accent #ED780F, ink #14213D, muted grey #5B6472, surface #FFFFFF.`,
+Brand palette to blend with (or fall back to when no theme is given): core purple
+#A100FF, dark purple #7500C0, deepest purple #460073, black #000000, light grey
+#E6E6DC, surface #FFFFFF.`,
 
   "p-qa":
 `You are the CODE QA agent, the final reviewer of an HTML page that was just
@@ -947,7 +948,7 @@ Rules:
 - Do NOT change the visible text, facts, layout intent, colors, or the Sources
   list, and do NOT add features.
 - PRESERVE every <img> tag exactly, including placeholder src values such as
-  __NFCU_LOGO_DATA_URI__ or __SWOT_IMAGE_DATA_URI__.
+  __ACN_LOGO_DATA_URI__ or __SWOT_IMAGE_DATA_URI__.
 - If the page is already valid, return it unchanged, still in one \`\`\`html block.`,
 
   "defaultModel": "google/gemini-3.5-flash-lite",
@@ -972,18 +973,18 @@ const voiceText = d => VOICE_TEMPLATE.replace("{VOICE}", d);
    gets purpose-written visual guidance instead of the text-editing rules, which
    is far less noisy than pasting the whole voice prompt into an image request. */
 const VOICE_PRESETS = {
-  nfcu: {
-    label: "Navy Federal (members, active voice)",
+  acn: {
+    label: "Accenture (clients, 360° value)",
     text:
-`You are the BRAND VOICE editor writing in Navy Federal Credit Union's voice.
+`You are the BRAND VOICE editor writing in Accenture's voice.
 Rewrite the text using these rules, changing tone and wording only, never the facts:
-- Use active voice throughout. Recast passive constructions so the actor performs the verb.
-- Never refer to anyone as a "customer", "client", or "consumer". Always use "member" or "members".
-- Keep the tone clear, direct, and respectful, consistent with a member-owned, not-for-profit credit union.
+- Be confident, clear, and human. Use active voice and lead each point with the outcome or impact.
+- Refer to the organizations Accenture serves as "clients" and to its workforce as "our people".
+- Favor plain, precise language over buzzwords; frame change as reinvention and value as 360° value (for clients, people, shareholders, partners, and communities) where it fits naturally.
 - Preserve every fact, figure, and any [n] citation markers. If the source has labeled sections, keep them.
 Output prose only. Do not add HTML, code, or a web page.`,
     image:
-`Navy Federal Credit Union brand cues: deep navy blue accents, clean and professional, subtle nautical or military heritage motifs, a trustworthy corporate mood.`
+`Accenture brand cues: vivid core purple (#A100FF) accents on black and white, bold modern typography, the forward-pointing greater-than chevron (>) as a motif, clean high-contrast compositions with a confident, innovative technology mood.`
   },
   pirate: {
     label: "Pirate",
@@ -1084,21 +1085,21 @@ function loadState() {
   $("taskInput").disabled = true; $("sendBtn").disabled = true;
 }
 
-/* ---- data connector: fixed Navy Federal Credit Union sources ------
-   For this exercise the connector is hard-wired to two NFCU sources and
+/* ---- data connector: fixed Accenture sources ----------------------
+   For this exercise the connector is hard-wired to two Accenture sources and
    students can't add/remove them. getUrls() just returns that list. */
 const DATA_SOURCES = [
-  "https://www.navyfederal.org/about.html",
-  "https://en.wikipedia.org/wiki/Navy_Federal_Credit_Union"
+  "https://www.accenture.com/us-en/about/company-index",
+  "https://en.wikipedia.org/wiki/Accenture"
 ];
 function getUrls() { return [...DATA_SOURCES]; }
 
-/* Embedded snapshots of the two Navy Federal Credit Union sources, captured
+/* Embedded snapshots of the two Accenture sources, captured
    so the data connector works offline with no network / CORS dependency.
    Keyed by the exact URL in DATA_SOURCES. */
 const DATA_SNAPSHOTS = {
-  "https://www.navyfederal.org/about.html": "About Navy Federal Credit Union\n\nNavy Federal Credit Union is a member-owned, not-for-profit financial institution. Its guiding principle is \"Our Members Are the Mission®\" — members function as owners rather than customers, and each has voting rights in the organization.\n\nNavy Federal was established in 1933, during the Great Depression, by seven Navy Department employees who wanted to help their colleagues reach their financial goals. The founders envisioned a credit union that would offer loans with affordable rates and manageable terms, and a safe place to deposit savings. From those beginnings it has grown to serve approximately 15 million member-owners.\n\nEligibility extends to active-duty officers and enlisted personnel across all branches of the armed forces, veterans, Department of Defense employees, and their family members.\n\nThe credit union is built on three core values: Service (compassionate, member-focused assistance), Integrity (putting members' welfare ahead of profit), and Community (advancing the financial health of military families and embracing diversity). As a not-for-profit, surplus is returned to members through dividends, lower loan rates, and better service rather than shareholder profit.\n\nMember savings are safe and secure: the National Credit Union Administration (NCUA), a U.S. government agency, insures members' savings up to $250,000 and IRA funds up to an additional $250,000. Navy Federal is examined regularly by independent auditors, including PricewaterhouseCoopers LLP.\n\n(Snapshot captured from https://www.navyfederal.org/about.html)",
-  "https://en.wikipedia.org/wiki/Navy_Federal_Credit_Union": "Navy Federal Credit Union is an American global credit union headquartered in Vienna, Virginia. It is the largest natural member (retail) credit union in the United States, by both asset size and membership.\n\nFounded on March 13, 1933, Navy Federal has grown substantially. As of December 2025 it reports approximately $197.1 billion in total assets and serves 15.2 million members across 382 branches worldwide, employing more than 25,200 people.\n\nMembership eligibility, originally restricted to Navy Department employees, expanded progressively over time: in 1954 to Navy and Marine Corps officers nationally, in 2008 to all Department of Defense personnel, in 2013 to Coast Guard members, in 2017 to all veterans, and in 2020 to Space Force personnel. Today membership encompasses active-duty and retired military across all service branches, Department of Defense civilians and contractors, and eligible family members.\n\nThe credit union is chartered and regulated by the National Credit Union Administration. It maintains its headquarters in Vienna, Virginia, with large operational centers in Pensacola, Florida; Winchester, Virginia; and San Diego, California. Members access services through branch locations and the CO-OP network of more than 30,000 surcharge-free ATMs across the U.S. and Canada.\n\nNavy Federal has never implemented layoffs throughout its history, reassigning employees during downturns rather than eliminating jobs.\n\n(Snapshot captured from https://en.wikipedia.org/wiki/Navy_Federal_Credit_Union)"
+  "https://www.accenture.com/us-en/about/company-index": "About Our Company | Accenture\n\nAccenture describes itself as a reinvention partner that helps clients make change real at scale. It says its people create value for all stakeholders (clients, people, shareholders, partners, and communities) in every part of the world, an idea the company calls 360° value.\n\nKey figures stated on the page: about 814,000 employees worldwide; 9,000+ clients served across more than 120 countries; 350+ partners in its ecosystem; offices and operations in 52 countries and 200+ cities.\n\nCapabilities highlighted include strategy and consulting, artificial intelligence and data, cloud, digital engineering and manufacturing, finance and risk management, and infrastructure and capital projects, delivered to industries such as consumer goods and services. A Reinvention Services offering brings the full breadth of the company together to solve complex problems at greater scale.\n\nPositioning and values: innovation is presented as a mindset connecting technology, talent, and bold thinking; the company stresses high ethical standards, responsible AI (helping clients design, deploy, and use generative AI to create value and build trust), sustainability and ESG commitments, a meritocratic culture focused on belonging, transparent workforce reporting, and an apprenticeship program.\n\nRecognition cited: No. 1 in its industry on Fortune's World's Most Admired Companies and on Brand Finance's Most Valuable Brands; Chair and CEO Julie Sweet named among Fortune's Most Powerful People in Business; one of The Wall Street Journal's Top 30 Best Companies for the Future; No. 3 on Great Place To Work's World's Best Workplaces list.\n\n(Snapshot captured from https://www.accenture.com/us-en/about/company-index)",
+  "https://en.wikipedia.org/wiki/Accenture": "Accenture plc is a technology consulting and professional services company headquartered in Dublin, Ireland, and listed on the New York Stock Exchange (ticker ACN; S&P 500 and S&P 100 component). Founded in 1989 in the United States, it provides information technology and management consulting services in about 120 countries.\n\nHistory: the firm began in the early 1950s as the consulting division of accounting firm Arthur Andersen, whose feasibility study led to GE's UNIVAC I installation, regarded as the first commercial computer use in the U.S. It became Andersen Consulting in 1989, split fully from Arthur Andersen after a 2000 arbitration (paying $1.2 billion), and was renamed Accenture (from \"accent on the future\") on 1 January 2001. It went public in July 2001, was incorporated in Bermuda, and moved its incorporation to Ireland in 2009. Since 2013 it has acquired more than 200 companies, recently weighted toward AI (e.g., Faculty in 2026) and Ookla (2026, $1.2 billion).\n\nOperations: organized into Strategy and Consulting, Technology, Operations, Accenture Song, and Industry X. Subsidiaries include Avanade, Droga5, and Udacity. Julie Sweet has been chair and CEO since 2019.\n\nFiscal 2026 results: revenue about $74.2 billion, operating income about $11.4 billion, net income about $8.5 billion, total assets about $73.6 billion, and roughly 814,000 employees. Ranked 211th on the Fortune Global 500 (January 2026).\n\nCriticism and controversies covered by the article include: tax-haven incorporation scrutiny and UK/Swiss tax disputes; a withdrawn UK NHS IT contract (2006); a 2011 $63.7 million False Claims Act settlement; an underperforming U.S. Customs and Border Protection hiring contract (2018); working conditions for content moderators; a biased welfare risk-scoring algorithm built for Rotterdam; a 2021 ransomware data breach; job cuts (19,000 announced in 2023) and 2025 plans to exit staff who cannot be reskilled for AI; and 2025 changes to its diversity programs.\n\n(Snapshot captured from https://en.wikipedia.org/wiki/Accenture)"
 };
 function saveField(id) {
   if (EPHEMERAL.has(id)) return;              // system prompts + preset never persist
@@ -1434,11 +1435,11 @@ const SWOT_IMG_TOKEN = "__SWOT_IMAGE_DATA_URI__";   // placeholder the coder ins
 const IMG_CACHE_KEY = "gbswot2:lastImage";
 let lastImageDataUri = "";                          // in-memory mirror of the cached image
 
-/* ---- static NFCU logo (base64) -------------------------------------
+/* ---- static Accenture logo (base64 SVG) ----------------------------
    A separate, static workflow from the dynamic image agent: this logo is
    always injected into the header of the coder's SWOT HTML. */
-const NFCU_LOGO_TOKEN = "__NFCU_LOGO_DATA_URI__";
-const NFCU_LOGO_DATA_URI = "data:image/webp;base64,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";
+const ACN_LOGO_TOKEN = "__ACN_LOGO_DATA_URI__";
+const ACN_LOGO_DATA_URI = "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyMS4xLjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4KCjxzdmcKICAgdmVyc2lvbj0iMS4xIgogICBpZD0iTGF5ZXJfMSIKICAgeD0iMHB4IgogICB5PSIwcHgiCiAgIHZpZXdCb3g9IjAgMCAxNjMuNCA0MyIKICAgeG1sOnNwYWNlPSJwcmVzZXJ2ZSIKICAgd2lkdGg9IjE2My4zOTk5OSIKICAgaGVpZ2h0PSI0MyIKICAgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIgogICB4bWxuczpzdmc9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcwogICBpZD0iZGVmczEiIC8+CjxzdHlsZQogICB0eXBlPSJ0ZXh0L2NzcyIKICAgaWQ9InN0eWxlMSI+Cgkuc3Qwe2ZpbGw6I0ExMDBGRjt9Cjwvc3R5bGU+CjxnCiAgIGlkPSJnMSI+Cgk8cG9seWdvbgogICBjbGFzcz0ic3QwIgogICBwb2ludHM9Ijk1LjEsNC45IDk1LjEsMCAxMTEuMiw2LjUgMTExLjIsMTAuNSA5NS4xLDE3IDk1LjEsMTIgMTA0LjUsOC41ICIKICAgaWQ9InBvbHlnb24xIiAvPgoJPHBhdGgKICAgZD0iTSA2LjIsNDMgQyAyLjgsNDMgMCw0MS4zIDAsMzcuNSB2IC0wLjIgYyAwLC00LjYgNCwtNi4yIDguOSwtNi4yIGggMi4zIHYgLTAuOSBjIDAsLTEuOSAtMC44LC0zIC0yLjgsLTMgLTEuOCwwIC0yLjcsMSAtMi44LDIuNCBoIC01IGMgMC40LC00LjIgMy43LC02LjIgOC4xLC02LjIgNC41LDAgNy44LDEuOSA3LjgsNi42IFYgNDIuNiBIIDExLjQgViA0MC40IEMgMTAuNCw0MS44IDguNyw0MyA2LjIsNDMgWiBtIDUsLTYuNiBWIDM0LjYgSCA5LjEgYyAtMi42LDAgLTMuOSwwLjcgLTMuOSwyLjQgdiAwLjIgYyAwLDEuMyAwLjgsMi4yIDIuNiwyLjIgMS44LC0wLjEgMy40LC0xLjEgMy40LC0zIHogTSAyOC40LDQzIGMgLTUuMiwwIC05LC0zLjIgLTksLTkuNiB2IC0wLjMgYyAwLC02LjQgNCwtOS44IDksLTkuOCA0LjMsMCA3LjgsMi4yIDguMiw3LjEgaCAtNSBjIC0wLjMsLTEuOCAtMS4zLC0zIC0zLjEsLTMgLTIuMiwwIC0zLjgsMS44IC0zLjgsNS41IHYgMC42IGMgMCwzLjggMS40LDUuNSAzLjgsNS41IDEuOCwwIDMuMSwtMS4zIDMuNCwtMy40IGggNC44IEMgMzYuNCw0MCAzMy41LDQzIDI4LjQsNDMgWiBNIDQ4LDQzIGMgLTUuMiwwIC05LC0zLjIgLTksLTkuNiB2IC0wLjMgYyAwLC02LjQgNCwtOS44IDksLTkuOCA0LjMsMCA3LjgsMi4yIDguMiw3LjEgaCAtNSBjIC0wLjMsLTEuOCAtMS4zLC0zIC0zLjEsLTMgLTIuMiwwIC0zLjgsMS44IC0zLjgsNS41IHYgMC42IGMgMCwzLjggMS40LDUuNSAzLjgsNS41IDEuOCwwIDMuMSwtMS4zIDMuNCwtMy40IGggNC44IEMgNTYsNDAgNTMuMSw0MyA0OCw0MyBaIG0gMTkuNywwIGMgLTUuNCwwIC05LjEsLTMuMiAtOS4xLC05LjUgdiAtMC40IGMgMCwtNi4zIDMuOSwtOS44IDksLTkuOCA0LjcsMCA4LjYsMi42IDguNiw4LjkgdiAyLjMgSCA2My45IGMgMC4yLDMuNCAxLjcsNC43IDMuOSw0LjcgMiwwIDMuMSwtMS4xIDMuNSwtMi40IGggNC45IEMgNzUuNiw0MC4zIDcyLjYsNDMgNjcuNyw0MyBaIE0gNjQsMzEgaCA3IGMgLTAuMSwtMi44IC0xLjQsLTQgLTMuNSwtNCAtMS42LDAuMSAtMy4xLDEgLTMuNSw0IHogbSAxNS40LC03LjIgaCA1LjMgdiAyLjggYyAwLjksLTEuOCAyLjgsLTMuMiA1LjcsLTMuMiAzLjQsMCA1LjcsMi4xIDUuNyw2LjYgViA0Mi42IEggOTAuOCBWIDMwLjggYyAwLC0yLjIgLTAuOSwtMy4yIC0yLjgsLTMuMiAtMS44LDAgLTMuMywxLjEgLTMuMywzLjUgdiAxMS41IGggLTUuMyB6IG0gMjYuNCwtNS43IHYgNS43IGggMy42IHYgMy45IGggLTMuNiB2IDguOSBjIDAsMS40IDAuNiwyLjEgMS45LDIuMSAwLjgsMCAxLjMsLTAuMSAxLjgsLTAuMyB2IDQuMSBjIC0wLjYsMC4yIC0xLjcsMC40IC0zLDAuNCAtNC4xLDAgLTYsLTEuOSAtNiwtNS43IHYgLTkuNSBoIC0yLjIgdiAtMy45IGggMi4yIHYgLTMuNSB6IG0gMjMuNCwyNC41IEggMTI0IHYgLTIuOCBjIC0wLjksMS44IC0yLjcsMy4yIC01LjUsMy4yIC0zLjQsMCAtNS45LC0yLjEgLTUuOSwtNi41IFYgMjMuOCBoIDUuMyB2IDEyIGMgMCwyLjIgMC45LDMuMiAyLjcsMy4yIDEuOCwwIDMuMywtMS4yIDMuMywtMy41IFYgMjMuOCBoIDUuMyB6IG0gMy45LC0xOC44IGggNS4zIHYgMy41IGMgMS4xLC0yLjUgMi45LC0zLjcgNS43LC0zLjcgdiA1LjIgYyAtMy42LDAgLTUuNywxLjEgLTUuNyw0LjIgdiA5LjcgaCAtNS4zIHogTSAxNTQuOCw0MyBjIC01LjQsMCAtOS4xLC0zLjIgLTkuMSwtOS41IHYgLTAuNCBjIDAsLTYuMyAzLjksLTkuOCA5LC05LjggNC43LDAgOC42LDIuNiA4LjYsOC45IHYgMi4zIGggLTEyLjIgYyAwLjIsMy40IDEuNyw0LjcgMy45LDQuNyAyLDAgMy4xLC0xLjEgMy41LC0yLjQgaCA0LjkgYyAtMC44LDMuNSAtMy43LDYuMiAtOC42LDYuMiB6IE0gMTUxLDMxIGggNy4xIGMgLTAuMSwtMi44IC0xLjQsLTQgLTMuNSwtNCAtMS42LDAuMSAtMy4xLDEgLTMuNiw0IHoiCiAgIGlkPSJwYXRoMSIgLz4KPC9nPgo8L3N2Zz4K";
 
 function cacheImage(dataUri) {
   lastImageDataUri = dataUri || "";
@@ -1521,7 +1522,7 @@ function fenceHtml(h) { return "```html\n" + h + "\n```"; }
 
 /* Fallback tags for the deterministic asset embed (used when the model omitted
    the placeholder token). */
-const LOGO_FALLBACK = `<div style="margin:0 0 16px;"><span style="display:inline-block;background:#ffffff;padding:8px 14px;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.12);"><img src="${NFCU_LOGO_DATA_URI}" alt="Navy Federal Credit Union" style="height:44px;width:auto;display:block;" /></span></div>`;
+const LOGO_FALLBACK = `<div style="margin:0 0 16px;"><span style="display:inline-block;background:#ffffff;padding:8px 14px;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.12);"><img src="${ACN_LOGO_DATA_URI}" alt="Accenture" style="height:44px;width:auto;display:block;" /></span></div>`;
 const imgFallback = (uri) => `<img src="${uri}" alt="Generated illustration" style="max-width:100%;height:auto;display:block;margin:16px auto;" />`;
 
 /* Swap BOTH placeholder tokens for their real base64 data URIs. This is the
@@ -1529,7 +1530,7 @@ const imgFallback = (uri) => `<img src="${uri}" alt="Generated illustration" sty
    through the coder / visual identity / QA models (which would corrupt it). */
 function embedAssets(html, cachedImg, includeLogo) {
   let out = html;
-  if (includeLogo) out = swapAsset(out, NFCU_LOGO_TOKEN, NFCU_LOGO_DATA_URI, LOGO_FALLBACK);
+  if (includeLogo) out = swapAsset(out, ACN_LOGO_TOKEN, ACN_LOGO_DATA_URI, LOGO_FALLBACK);
   out = swapAsset(out, SWOT_IMG_TOKEN, cachedImg, cachedImg ? imgFallback(cachedImg) : "");
   return out;
 }
@@ -2162,9 +2163,9 @@ async function run() {
       ? `\n\nAN IMAGE IS AVAILABLE for this page. Include it exactly once using this EXACT placeholder as the src, and do not change the placeholder text or paste any base64 yourself:\n<img src="${SWOT_IMG_TOKEN}" alt="Generated illustration" style="max-width:100%;height:auto;" />\nPlace it near the top of the page.`
       : "";
     const b = addBlock("coder", finishedReport ? "coder · HTML draft" : "coder · code", cfg.coder.model);
-    // Static NFCU logo: always placed in the header of the SWOT HTML deliverable.
+    // Static Accenture logo: always placed in the header of the SWOT HTML deliverable.
     const logoInstruction = finishedReport
-      ? `\n\nBRAND HEADER: put the Navy Federal logo at the very top of the page (in the header) using this EXACT snippet, do not change the placeholder text. Keep the white pill wrapper so the logo reads on any background:\n<span style="display:inline-block;background:#ffffff;padding:8px 14px;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.12);"><img src="${NFCU_LOGO_TOKEN}" alt="Navy Federal Credit Union" style="height:44px;width:auto;display:block;" /></span>`
+      ? `\n\nBRAND HEADER: put the Accenture logo at the very top of the page (in the header) using this EXACT snippet, do not change the placeholder text. Keep the white pill wrapper so the logo reads on any background:\n<span style="display:inline-block;background:#ffffff;padding:8px 14px;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.12);"><img src="${ACN_LOGO_TOKEN}" alt="Accenture" style="height:44px;width:auto;display:block;" /></span>`
       : "";
     try {
       let coderUser;
