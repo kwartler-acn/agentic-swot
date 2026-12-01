@@ -152,6 +152,17 @@
   header .spacer { flex: 1; }
   header .hint { color: var(--fg-faint); font-size: calc(11px * var(--fs)); }
 
+  /* app tabs: switch between the SWOT and landscape review editions */
+  .apptabs { display: flex; gap: 4px; margin-left: 14px; }
+  .apptabs a {
+    color: var(--fg-dim); text-decoration: none; font-size: calc(12px * var(--fs)); font-weight: 600;
+    padding: 5px 12px; border-radius: 6px; border: 1px solid transparent; white-space: nowrap;
+    transition: color .12s, border-color .12s, background .12s;
+  }
+  .apptabs a:hover { color: var(--fg); border-color: var(--border-hi); }
+  .apptabs a.on { color: var(--fg); background: color-mix(in srgb, var(--slime) 22%, transparent); border-color: var(--slime); }
+  @media (max-width: 720px) { .apptabs { margin-left: 6px; } .apptabs a { padding: 4px 8px; } }
+
   /* header left cluster — sized to the setup pane so the toggle
      lands on the vertical divider */
   .hleft { display: flex; align-items: center; gap: 10px; width: 424px; flex: none; }
@@ -531,6 +542,10 @@
     <span class="sub">agent orchestration playground</span>
     <button class="navtoggle" id="toggleCanvas" title="Collapse setup panel" aria-label="Toggle setup panel"><span class="navtoggle-ico">⟨</span></button>
   </div>
+  <nav class="apptabs" aria-label="Applications">
+    <a href="index.html" class="on" aria-current="page">SWOT analysis</a>
+    <a href="landscape.html">Landscape review</a>
+  </nav>
   <span class="spacer"></span>
   <div class="hctl">
     <button class="hbtn" id="fontDown" title="Smaller text" aria-label="Decrease text size">A-</button>
